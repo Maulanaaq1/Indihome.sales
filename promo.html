@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Promo IndiHome</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Navbar -->
+  <header class="flex flex-wrap items-center justify-between px-4 py-4 shadow-md">
+    <img src="mew.png" alt="Logo" class="h-12 mb-2 md:mb-0">
+    <nav class="w-full md:w-auto flex justify-center md:justify-start space-x-6 font-semibold text-sm">
+      <a href="index.html" class="hover:text-red-600 text-gray-800">Beranda</a>
+      <a href="promo.html" class="text-red-600 font-bold">Produk</a>
+      <a href="layanandigital.html" class="hover:text-red-600 text-gray-800">Layanan Digital</a>
+    </nav>
+    <a 
+  href="https://wa.me/6281385010858?text=Halo%20kak,%20saya%20mau%20langganan%20IndiHome" 
+  target="_blank" 
+  class="bg-red-600 text-white px-4 py-2 rounded-md font-semibold text-sm mt-2 md:mt-0">
+  Pesan Sekarang
+</a>
+  </header>
+
+  <!-- Promo Section -->
+  <section class="bg-white px-4 md:px-6 py-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:grid md:grid-cols-4 gap-6">
+
+      <!-- Sidebar -->
+      <aside class="bg-gray-100 p-4 rounded-xl shadow space-y-6">
+        <div>
+          <h3 class="font-bold mb-2">Harga</h10>
+          <ul class="space-y-1 text-sm text-gray-700">
+            <li><input type="radio" name="harga"> Rp100.000 - Rp300.000</li>
+            <li><input type="radio" name="harga"> Rp300.000 - Rp400.000</li>
+            <li><input type="radio" name="harga"> Rp400.000 - Rp600.000</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-2">Kecepatan</h3>
+          <ul class="space-y-1 text-sm text-gray-700">
+            <li><input type="checkbox"> 10 Mbps</li>
+            <li><input type="checkbox"> 20 Mbps</li>
+            <li><input type="checkbox"> 30 Mbps</li>
+            <li><input type="checkbox"> 50 Mbps</li>
+            <li><input type="checkbox"> 75 Mbps</li>
+            <li><input type="checkbox"> 100 Mbps</li>
+            <li><input type="checkbox"> 150 Mbps</li>
+             <li><input type="checkbox"> 200 Mbps</li>
+              <li><input type="checkbox"> 300 Mbps</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-2">Paket Complate</h3>
+          <ul class="space-y-1 text-sm text-gray-700">
+            <li><input type="checkbox" name="perangkat"> 30-50</li>
+            <li><input type="checkbox" name="perangkat"> 50–75</li>
+            <li><input type="checkbox" name="perangkat"> 70–300</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-2">Jumlah Perangkat</h3>
+          <ul class="space-y-1 text-sm text-gray-700">
+            <li><input type="checkbox" name="perangkat"> 1–10</li>
+            <li><input type="checkbox" name="perangkat"> 10–30</li>
+            <li><input type="checkbox" name="perangkat"> 30–300</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="md:col-span-3 space-y-6">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button id="btnInternet" class="bg-red-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Telkomsel One Dynamic</button>
+          <button id="btnPhone" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm">Internet + TV</button>
+          <button id="btnTV" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm">TV Complate</button>
+        </div>
+
+        <!-- Tabs -->
+        <div id="contentInternet" class="space-y-4"></div>
+        <div id="contentPhone" class="space-y-4 hidden"></div>
+        <div id="contentTV" class="space-y-4 hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script -->
+ <script>
+  const packages = {
+    internet: [
+      { id: 'int20', title: 'Internet 20 Mbps + 30GB', price: 200000, speed: 20, stability: 'Stabil', devices: 6 },
+      { id: 'int40', title: 'Internet 50 Mbps + 30GB', price: 295000, speed: 40, stability: 'Stabil', devices: 9 },
+      { id: 'int60', title: 'Internet 50 Mbps + 15GB', price: 230000, speed: 60, stability: 'Stabil', devices: 9 },
+      { id: 'int20', title: 'Internet 75 Mbps + 15GB', price: 285000, speed: 75, stability: 'Stabil', devices: 11 },
+      { id: 'int40', title: 'Internet 100 Mbps + 30GB', price: 350000, speed: 100, stability: 'Stabil', devices: 16 },
+      { id: 'int60', title: 'Internet 100 Mbps + 15GB', price: 325000, speed: 100, stability: 'Stabil', devices: 16 },
+      { id: 'int20', title: 'Internet 150 Mbps + 15GB', price: 355000, speed: 75, stability: 'Stabil', devices: 20 },
+      { id: 'int40', title: 'Internet 150 Mbps + 30GB', price: 380000, speed: 100, stability: 'Stabil', devices: 20 },
+      { id: 'int60', title: 'One Dynamic + TV 50 Mbps + 15GB', price: 375000, speed: 50, stability: 'Stabil', devices: 9 },
+      { id: 'int20', title: 'One Dynamic + TV 75 Mbps + 15GB', price: 390000, speed: 75, stability: 'Stabil', devices: 11 },
+      { id: 'int40', title: 'One Dynamic + TV 100 Mbps + 15GB', price: 430000, speed: 100, stability: 'Stabil', devices: 16 },
+      { id: 'int60', title: 'One Dynamic + TV 150 Mbps + 15GB', price: 480000, speed: 150, stability: 'Stabil', devices: 20 },
+      { id: 'int60', title: 'One Dynamic + TV 50 Mbps + 30GB', price: 400000, speed: 50, stability: 'Stabil', devices: 9 },
+      { id: 'int20', title: 'One Dynamic + TV 75 Mbps + 30GB', price: 415000, speed: 75, stability: 'Stabil', devices: 11 },
+      { id: 'int40', title: 'One Dynamic + TV 100 Mbps + 30GB', price: 455000, speed: 100, stability: 'Stabil', devices: 16 },
+      { id: 'int60', title: 'One Dynamic + TV 150 Mbps + 15GB', price: 505000, speed: 150, stability: 'Stabil', devices: 20 },
+      { id: 'int20', title: 'Telkomsel one Dynamic 1P 300 Mbps', price: 888000, speed: 300, stability: 'Stabil', devices: 40 },
+    ],
+    phone: [
+      { title: "50 Mbps + TV (Indihome,Prime Video , CATCHPLAY+)", price: 230000, speed: 50, devices: 9 },
+      { title: "75 Mbps + TV (Indihome,Prime Video , CATCHPLAY+)", price: 250000, speed: 75, devices: 11 },
+      { title: "150 Mbps + TV (Indihome,Prime Video , CATCHPLAY+)", price: 325000, speed: 150, devices: 20 },
+      { title: "200 Mbps + TV (Indihome,Prime Video , CATCHPLAY+)", price: 490000, speed: 200, devices: 25 },
+      { title: "50 Mbps + TV pro packkage (Indihome,Prime Video , CATCHPLAY+)", price: 345000, speed: 50, devices: 9 },
+      { title: "75 Mbps + TV pro packkage (Indihome,Prime Video , CATCHPLAY+)", price: 365000, speed: 75, devices: 11 },
+      { title: "150 Mbps + TV pro packkage (Indihome,Prime Video , CATCHPLAY+,8 APK)", price: 460000, speed: 150, devices: 20 },
+      { title: "200 Mbps + TV pro packkage (Indihome,Prime Video , CATCHPLAY+,9 APK)", price: 625000, speed: 200, devices: 25 },
+      { title: "Movie Standar - Internet 30 Mbps", price: 309000, speed: 30, devices: 7 },
+      { title: "Movie Standar - Internet 50 Mbps", price: 329000, speed: 50, devices: 9 },
+      { title: "Movie Premium - Internet 30 Mbps", price: 349000, speed: 30, devices: 7 },
+      { title: "Movie Premium - Internet 50 Mbps)", price: 369000, speed: 50, devices: 9 },
+      { title: "Movie Standar - Internet 100 Mbps)", price: 389000, speed: 100, devices: 16 },
+
+    ],
+    tv: [
+      { title: "Movie Complate - internet 50 Mbps", price: 419000, speed: 50, devices: 9 },
+      { title: "Movie Premium + Internet 100 Mbps", price: 419000, speed: 100, devices: 16 },
+      { title: "Indihome Netflix - Internet + Phone + TV 30 Mbps", price: 430000, speed: 30, devices: 7 },
+      { title: "Movie Complate - Internet + TV 50 Mbps", price: 459000, speed: 50, devices: 9 },
+      { title: "Indihome Netflix - Internet + TV 50 Mbps", price: 460000, speed: 50, devices: 9 },
+      { title: "Movie Complate - Internet + TV 100 Mbps", price: 469000, speed: 100, devices: 16 },
+      { title: "Indihome Netflix - Internet + Phone + TV 50 Mbps", price: 505000, speed: 50, devices: 9 },
+      { title: "Indihome Netflix - Internet + TV 100 Mbps", price: 555000, speed: 100, devices: 16 },
+      { title: "Indihome Netflix + Interner + Phone + TV 100 Mbps", price: 590000, speed: 100, devices: 16 },
+      { title: "Jitu 1 - Internet + Phone 50 Mbps", price: 360000, speed: 50, devices: 9 },
+      { title: "EZnet Wireless 10Mbps", price: 150000, speed: 10, devices: 4 },
+      { title: "1 GBPS Internet + TV", price: 1000000, speed: 100, devices: 16 },
+    ]
+  };
+
+  const formatRupiah = (n) => 'Rp' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+  function getSelectedFilters() {
+    const hargaRadio = document.querySelector('input[name="harga"]:checked');
+    const speedChecks = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(el => parseInt(el.parentElement.innerText));
+    const perangkatRadio = document.querySelector('input[name="perangkat"]:checked');
+
+    const harga = hargaRadio?.innerText.match(/\d+/g)?.map(Number); // [200000, 250000]
+    const speedList = speedChecks; // [30, 50, ...]
+    const perangkat = perangkatRadio?.innerText.match(/\d+/g)?.map(Number); // [1, 5]
+
+    return { harga, speedList, perangkat };
+  }
+
+  function filterPackages(data) {
+    const { harga, speedList, perangkat } = getSelectedFilters();
+
+    return data.filter(pkg => {
+      const matchHarga = !harga || (pkg.price >= harga[0] && pkg.price <= harga[1]);
+      const matchSpeed = speedList.length === 0 || speedList.includes(pkg.speed);
+      const matchPerangkat = !perangkat || (pkg.devices >= perangkat[0] && pkg.devices <= perangkat[1]);
+      return matchHarga && matchSpeed && matchPerangkat;
+    });
+  }
+
+  function renderCards(category) {
+    const containerMap = {
+      internet: document.getElementById('contentInternet'),
+      phone: document.getElementById('contentPhone'),
+      tv: document.getElementById('contentTV')
+    };
+    const container = containerMap[category];
+    const data = packages[category];
+    const filtered = filterPackages(data);
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<p class="text-gray-500 italic">Tidak ada paket sesuai filter.</p>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(pkg => `
+      <div class="bg-gray-50 p-4 rounded-md shadow flex flex-col sm:flex-row justify-between sm:items-center space-y-2 sm:space-y-0">
+        <div>
+          <h4 class="font-bold text-base sm:text-lg text-red-600">${pkg.title}</h4>
+          <p class="text-sm text-gray-600">📶 Stabil | 📱 ${pkg.devices} Perangkat</p>
+        </div>
+        <div class="text-left sm:text-right">
+          <p class="text-red-600 font-bold text-lg">${formatRupiah(pkg.price)}</p>
+          <a href="https://wa.me/6281385010858?text=Langganan+${encodeURIComponent('halo kak saya mau langganan paket indihome: '+ pkg.title)}" class="inline-block mt-2 bg-green-500 text-white px-3 py-1 rounded text-sm">Pesan</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Tab Switching
+  const btnInternet = document.getElementById('btnInternet');
+  const btnPhone = document.getElementById('btnPhone');
+  const btnTV = document.getElementById('btnTV');
+  const contentInternet = document.getElementById('contentInternet');
+  const contentPhone = document.getElementById('contentPhone');
+  const contentTV = document.getElementById('contentTV');
+
+  function showTab(activeBtn, activeContent, categoryKey) {
+    [btnInternet, btnPhone, btnTV].forEach(btn => {
+      btn.classList.remove('bg-red-600', 'text-white', 'font-semibold');
+      btn.classList.add('bg-gray-200', 'text-gray-700');
+    });
+    activeBtn.classList.remove('bg-gray-200', 'text-gray-700');
+    activeBtn.classList.add('bg-red-600', 'text-white', 'font-semibold');
+
+    [contentInternet, contentPhone, contentTV].forEach(c => c.classList.add('hidden'));
+    activeContent.classList.remove('hidden');
+
+    renderCards(categoryKey);
+  }
+
+  // Initial render
+  window.addEventListener('DOMContentLoaded', () => {
+    renderCards('internet');
+    renderCards('phone');
+    renderCards('tv');
+  });
+
+  // Filter listener
+  const allInputs = document.querySelectorAll('input');
+  allInputs.forEach(input => {
+    input.addEventListener('change', () => {
+      if (!contentInternet.classList.contains('hidden')) renderCards('internet');
+      if (!contentPhone.classList.contains('hidden')) renderCards('phone');
+      if (!contentTV.classList.contains('hidden')) renderCards('tv');
+    });
+  });
+
+  btnInternet.onclick = () => showTab(btnInternet, contentInternet, 'internet');
+  btnPhone.onclick = () => showTab(btnPhone, contentPhone, 'phone');
+  btnTV.onclick = () => showTab(btnTV, contentTV, 'tv');
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales IndiHome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .slider {
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+    .slide-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .slide {
+      min-width: 100%;
+      transition: transform 0.5s ease-in-out;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0,0,0,0.5);
+      color: rgb(255, 255, 255);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .slider-btn.left { left: 10px; }
+    .slider-btn.right { right: 10px; }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+  <!-- Navbar -->
+  <header class="flex items-center justify-between px-6 py-4 shadow-md">
+    <img src="mew.png" alt="Telkomsel Logo" class="h-12">
+    <nav class="space-x-6 font-semibold hidden md:flex">
+      <a href="index.html" class="hover:text-red-600">IndiHome</a>
+      <a href="promo.html" class="hover:text-red-600">Produk</a>
+      <a href="layanandigital.html" class="hover:text-red-600">Layanan Digital</a>
+    </nav>
+  </header>
+
+  <!-- Hero Slider -->
+  <section id="promo.html" class="bg-white px-6 py-10">
+    <div class="relative overflow-hidden rounded-md shadow">
+      <div class="slider relative">
+        <div id="slideTrack" class="slide-track">
+          <img src="get-img.jpg" class="slide" alt="Slide 1">
+          <img src="sub-banner-indihome.jpg" class="slide" alt="Slide 2">
+          <img src="Indihome-internet.webp" class="slide" alt="Slide 3">
+        </div>
+        <button id="prevBtn" class="slider-btn left">❮</button>
+        <button id="nextBtn" class="slider-btn right">❯</button>
+      </div>
+    </div>
+    <div class="flex justify-center space-x-2 mt-4">
+      <span class="w-3 h-3 bg-red-600 rounded-full"></span>
+      <span class="w-3 h-3 bg-gray-300 rounded-full"></span>
+      <span class="w-3 h-3 bg-gray-300 rounded-full"></span>
+    </div>
+  </section>
+
+  <!-- Paket Section -->
+  <section class="bg-gray-50 px-6 py-10">
+    <h2 class="text-2xl font-bold text-center mb-4">Pilihan Paket Sesuai Kebutuhan</h2>
+    <div class="flex justify-center space-x-4 mb-6">
+      <button class="border-b-4 border-red-600 font-semibold text-red-600">Internet</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="bg-white p-6 rounded-xl shadow-md text-center">
+        <h3 class="text-red-600 font-bold text-lg">50 Mbps</h3>
+        <ul class="text-sm mt-2 space-y-1">
+          <li>📶 Internet Cepat</li>
+          <li>📦 Gratis Pemasangan</li>
+          <li>🧾 Harga Terjangkau</li>
+          <li>📱 Cocok untuk keluarga kecil</li>
+        </ul>
+        <p class="mt-4 text-xl font-bold text-red-600">Rp 230.000</p>
+        <a href="promo.html" class="mt-4 inline-block bg-red-600 text-white px-4 py-2 rounded-md">Pelajari Lebih lanjut</a>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-md text-center">
+        <h3 class="text-red-600 font-bold text-lg">75 Mbps</h3>
+        <ul class="text-sm mt-2 space-y-1">
+          <li>📶 Koneksi Stabil</li>
+          <li>📦 Termasuk Router</li>
+          <li>🧾 Layanan 24/7</li>
+          <li>📱 Cocok untuk streaming</li>
+        </ul>
+        <p class="mt-4 text-xl font-bold text-red-600">Rp 355.000</p>
+        <a href="promo.html" class="mt-4 inline-block bg-red-600 text-white px-4 py-2 rounded-md">Pelajari Lebih lanjut</a>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-md text-center">
+        <h3 class="text-red-600 font-bold text-lg">150 Mbps</h3>
+        <ul class="text-sm mt-2 space-y-1">
+          <li>📶 Super Cepat</li>
+          <li>📦 Free Maintenance</li>
+          <li>🧾 Cocok untuk bisnis</li>
+          <li>📱 Multi-device up to 20</li>
+        </ul>
+        <p class="mt-4 text-xl font-bold text-red-600">Rp 325.000</p>
+        <a href="promo.html" class="mt-4 inline-block bg-red-600 text-white px-4 py-2 rounded-md">Pelajari Lebih Lanjut</a>
+      </div>
+    </div>
+    <div class="text-center mt-8">
+      <button class="bg-red-600 text-white px-6 py-3 rounded-full font-semibold">Temukan penawaran paket terbaik lainnya</button>
+    </div>
+  </section>
+  
+  <script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll(".slide");
+    const track = document.getElementById("slideTrack");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function updateSlide(index) {
+      track.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateSlide(currentIndex);
+    });
+
+    prevBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      updateSlide(currentIndex);
+    });
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateSlide(currentIndex);
+    }, 3000);
+  </script>
+</body>
+</html>
